@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal de Planos — SENAI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="header">
+  <button id="toggleSidebar" class="sidebar-btn">☰</button>
+  <div class="header-title">
+    <h1>SENAI CASCAVEL</h1>
+    <input type="text" id="search" placeholder="Pesquisar...">
+    <select id="filterArea">
+      <option value="">Área</option>
+      <option value="TI">TI</option>
+      <option value="Eletromecânica">Eletromecânica</option>
+    </select>
+    <select id="filterDisciplina">
+      <option value="">Disciplina</option>
+      <option value="Programação">Programação</option>
+      <option value="Motores">Motores</option>
+      <option value="Eletrônica">Eletrônica</option>
+    </select>
+  </div>
+  <div class="header-actions">
+    <button id="darkModeBtn">🌙</button>
+    <button id="openModal">Upload</button>
+  </div>
+</div>
+
+<aside id="sidebar" class="sidebar">
+  <ul>
+    <li>Início</li>
+    <li>Planos de Aula</li>
+    <li>Materiais</li>
+    <li>Relatórios</li>
+  </ul>
+</aside>
+
+<main class="main">
+  <div class="cards-destaque" id="cardsDestaque"></div>
+  <div class="cards" id="cardsContainer"></div>
+</main>
+
+<div id="uploadModal" class="modal hidden">
+  <div class="modal-content">
+    <span id="closeModal" class="close">&times;</span>
+    <h2>Novo Material — Upload</h2>
+    <form id="uploadForm" enctype="multipart/form-data">
+      <input type="text" name="titulo" placeholder="Título *" required>
+      <select name="tipo" required>
+        <option value="">Selecione</option>
+        <option value="Plano de Aula">Plano de Aula</option>
+        <option value="Plano de Curso">Plano de Curso</option>
+        <option value="Material">Material</option>
+        <option value="Relatório de Livro">Relatório de Livro</option>
+      </select>
+      <input type="text" name="area" placeholder="Área / Departamento *" required>
+      <input type="text" name="disciplina" placeholder="Unidade Curricular / Disciplina *" required>
+      <input type="text" name="turma" placeholder="Turma / Módulo *" required>
+      <input type="date" name="data" required>
+      <input type="text" name="professor" placeholder="Professor / Autor *" required>
+      <textarea name="resumo" placeholder="Resumo *" rows="2" required></textarea>
+
+      <label>Arquivo principal:</label>
+      <input type="file" name="arquivos">
+
+      <label>Imagem de capa (opcional):</label>
+      <input type="file" name="imagemArquivo" accept="image/*">
+      <input type="url" name="imagemURL" placeholder="URL da imagem (opcional)">
+
+      <input type="url" name="links" placeholder="Links importantes">
+      <input type="text" name="tags" placeholder="Tags">
+      <button type="submit">Enviar</button>
+    </form>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

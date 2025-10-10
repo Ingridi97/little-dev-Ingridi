@@ -1,0 +1,16 @@
+{
+  "name": "portal-senai",
+  "version": "1.0.0",
+  "description": "Portal de Planos SENAI com upload e visualização de arquivos",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.1.0",
+    "multer": "^2.0.2",
+    "mysql2": "^3.15.1"
+  }
+}
